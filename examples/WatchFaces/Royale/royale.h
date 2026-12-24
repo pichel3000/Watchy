@@ -23,7 +23,8 @@
 #include "world_cities.h"
 
 // ---- Things to adjust ----
-const bool DARK_BACKGROUND  = true;  // black around the panels
+const bool START_DARK       = true;  // background after an upload or reset
+const int  HOLD_MS          = 800;   // how long counts as holding a button
 const bool INVERT_ALL       = false; // swaps black and white everywhere
 const int  GHOST_SEGMENTS   = 2;     // 0 off, 1 faintest, 2 light, 3 stronger
 const int  WORN_MINUTES     = 5;     // buzz only if the watch moved this recently
@@ -36,6 +37,7 @@ const uint16_t INK   = INVERT_ALL ? GxEPD_WHITE : GxEPD_BLACK;
 
 // Kept while the watch sleeps between minutes, but not through a reset
 RTC_DATA_ATTR bool    hourAlarmOn       = false;
+RTC_DATA_ATTR bool    darkBackground    = START_DARK;
 RTC_DATA_ATTR uint8_t minutesSinceMoved = 255; // 255 = not since the last reset
 RTC_DATA_ATTR int16_t lastPosition[3]   = {0, 0, 0};
 RTC_DATA_ATTR uint8_t lastCheckedMinute = 255;
@@ -51,6 +53,7 @@ public:
   void handleButtonPress() override;
 
 private:
+  bool topLeftHeld();
   void everyMinute();
   void checkMotion();
   void drawLabel(const char *text, int middle, int baseline);
@@ -85,9 +88,20 @@ void RoyaleWatch::handleButtonPress() {
   if (guiState == WATCHFACE_STATE) {
     uint64_t pressed = esp_sleep_get_ext1_wakeup_status();
     if (pressed & BACK_BTN_MASK) {
-      hourAlarmOn = !hourAlarmOn;
+      const bool held = topLeftHeld();
+      if (held) {
+        darkBackground = !darkBackground;
+        vibMotor(60, 2); // one short buzz: you can let go
+      } else {
+        hourAlarmOn = !hourAlarmOn;
+      }
       RTC.read(currentTime);
-      showWatchFace(true);
+      showWatchFace(!held); // a full refresh leaves no traces of the old background
+      if (held) {
+        // Sleeping with the button still down would count as another press
+        const uint32_t started = millis();
+        while (digitalRead(BACK_BTN_PIN) == HIGH && millis() - started < 30000) delay(20);
+      }
       return;
     }
     if (pressed & (UP_BTN_MASK | DOWN_BTN_MASK)) {
@@ -98,6 +112,17 @@ void RoyaleWatch::handleButtonPress() {
     }
   }
   Watchy::handleButtonPress();
+}
+
+// The press has already woken the watch: see if the button stays down.
+bool RoyaleWatch::topLeftHeld() {
+  pinMode(BACK_BTN_PIN, INPUT);
+  const uint32_t started = millis();
+  while (digitalRead(BACK_BTN_PIN) == HIGH) { // HIGH is pressed on Watchy v2.0
+    if (millis() - started >= (uint32_t)HOLD_MS) return true;
+    delay(10);
+  }
+  return false;
 }
 
 void RoyaleWatch::everyMinute() {
@@ -136,7 +161,7 @@ void RoyaleWatch::drawWatchFace() {
   display.fillScreen(PAPER);
   display.setTextWrap(false);
   display.setTextColor(INK);
-  display.drawBitmap(0, 0, DARK_BACKGROUND ? royale_background_dark : royale_background,
+  display.drawBitmap(0, 0, darkBackground ? royale_background_dark : royale_background,
                      200, 200, PAPER, INK);
   drawDial(currentTime.Hour, currentTime.Minute); // always home time
   drawMap();

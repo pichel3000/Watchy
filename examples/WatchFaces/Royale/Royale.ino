@@ -2,7 +2,8 @@
 // A digital watch with an analogue dial, and a clock that sets itself daily.
 // Before uploading, copy my_settings.example.h to my_settings.h and fill it in.
 //
-//   Top left      hour alarm on or off
+//   Top left      press: hour alarm on or off
+//                 hold: dark or light background
 //   Bottom left   the usual Watchy menu
 //   Top right     world time: next city to the east
 //   Bottom right  world time: next city to the west
