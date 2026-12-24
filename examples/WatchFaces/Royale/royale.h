@@ -51,6 +51,7 @@ public:
   explicit RoyaleWatch(const watchySettings &s) : Watchy(s) {}
   void drawWatchFace() override;
   void handleButtonPress() override;
+  void matchBorder();
 
 private:
   bool topLeftHeld();
@@ -91,6 +92,7 @@ void RoyaleWatch::handleButtonPress() {
       const bool held = topLeftHeld();
       if (held) {
         darkBackground = !darkBackground;
+        matchBorder();
         vibMotor(60, 2); // one short buzz: you can let go
       } else {
         hourAlarmOn = !hourAlarmOn;
@@ -112,6 +114,12 @@ void RoyaleWatch::handleButtonPress() {
     }
   }
   Watchy::handleButtonPress();
+}
+
+// The strip between the picture and the edge of the glass. This only stores the
+// setting: the library sends it to the screen each time it starts it up.
+void RoyaleWatch::matchBorder() {
+  display.epd2.darkBorder = darkBackground != INVERT_ALL;
 }
 
 // The press has already woken the watch: see if the button stays down.

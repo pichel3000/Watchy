@@ -26,6 +26,9 @@ watchySettings makeSettings() {
 
 RoyaleWatch watchy(makeSettings());
 
-void setup() { watchy.init(); }
+void setup() {
+  watchy.matchBorder(); // before init(), which starts the screen
+  watchy.init();
+}
 
 void loop() {}
