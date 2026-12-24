@@ -23,15 +23,16 @@
 #include "world_cities.h"
 
 // ---- Things to adjust ----
-const bool DARK_MODE        = false; // white on black
+const bool DARK_BACKGROUND  = true;  // black around the panels
+const bool INVERT_ALL       = false; // swaps black and white everywhere
 const int  GHOST_SEGMENTS   = 2;     // 0 off, 1 faintest, 2 light, 3 stronger
 const int  WORN_MINUTES     = 5;     // buzz only if the watch moved this recently
 const int  MOTION_THRESHOLD = 50;    // 1024 = 1 g; raise it if it buzzes on a table
 
 const int  CITY_MINUTES     = 2;     // back to home time after this long
 
-const uint16_t PAPER = DARK_MODE ? GxEPD_BLACK : GxEPD_WHITE;
-const uint16_t INK   = DARK_MODE ? GxEPD_WHITE : GxEPD_BLACK;
+const uint16_t PAPER = INVERT_ALL ? GxEPD_BLACK : GxEPD_WHITE;
+const uint16_t INK   = INVERT_ALL ? GxEPD_WHITE : GxEPD_BLACK;
 
 // Kept while the watch sleeps between minutes, but not through a reset
 RTC_DATA_ATTR bool    hourAlarmOn       = false;
@@ -131,7 +132,8 @@ void RoyaleWatch::drawWatchFace() {
   display.fillScreen(PAPER);
   display.setTextWrap(false);
   display.setTextColor(INK);
-  display.drawBitmap(0, 0, royale_background, 200, 200, PAPER, INK);
+  display.drawBitmap(0, 0, DARK_BACKGROUND ? royale_background_dark : royale_background,
+                     200, 200, PAPER, INK);
   drawDial(currentTime.Hour, currentTime.Minute); // always home time
   drawMap();
   drawStatusPanel();
