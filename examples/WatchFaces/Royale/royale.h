@@ -53,10 +53,13 @@ public:
 private:
   void everyMinute();
   void checkMotion();
-  void drawLabel(const char *text, int middle, int baseline, int tighten = 0);
+  void drawLabel(const char *text, int middle, int baseline);
   void drawDial(int hour, int minute);
   void drawMap();
   void drawStatusPanel();
+  void drawSmallSegment(char segment, int x, int y, int width);
+  void drawSmallCharacter(char c, int x, int y, int width);
+  void drawDate(int weekday, int day, int month);
   void drawDigit(int digit, int x, int baseline);
   void drawTime(int hour, int minute);
 
@@ -76,6 +79,7 @@ private:
 #include "time_sync.h"
 #include "world_time.h"
 #include "drawing.h"
+#include "small_lcd.h"
 
 void RoyaleWatch::handleButtonPress() {
   if (guiState == WATCHFACE_STATE) {
@@ -139,13 +143,7 @@ void RoyaleWatch::drawWatchFace() {
   drawStatusPanel();
 
   const struct tm shown = shownTime();
-  char text[24];
-  snprintf(text, sizeof(text), "%s", dayShortStr(shown.tm_wday + 1));
-  for (char *c = text; *c; c++) *c = toupper(*c);
-  drawLabel(text, 122, 125);
-  snprintf(text, sizeof(text), "%d-%d", shown.tm_mday, shown.tm_mon + 1);
-  drawLabel(text, 167, 125, 1);
-
+  drawDate(shown.tm_wday, shown.tm_mday, shown.tm_mon + 1);
   drawTime(shown.tm_hour, shown.tm_min);
 }
 

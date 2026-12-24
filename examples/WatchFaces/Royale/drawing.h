@@ -1,16 +1,11 @@
-// Centers a label. "tighten" removes that many pixels between characters.
-void RoyaleWatch::drawLabel(const char *text, int middle, int baseline, int tighten) {
+// Centers a label, given its middle and baseline
+void RoyaleWatch::drawLabel(const char *text, int middle, int baseline) {
   int16_t x1, y1;
   uint16_t w, h;
   display.setFont(&DIN_1451_Engschrift_Regular12pt7b);
   display.getTextBounds(text, 0, 0, &x1, &y1, &w, &h);
-  const int width = w - tighten * ((int)strlen(text) - 1);
-  display.setCursor(middle - x1 - width / 2, baseline);
-  for (const char *c = text; *c; c++) {
-    char one[2] = {*c, 0};
-    display.print(one);
-    display.setCursor(display.getCursorX() - tighten, baseline);
-  }
+  display.setCursor(middle - x1 - w / 2, baseline);
+  display.print(text);
 }
 
 void RoyaleWatch::drawDial(int hour, int minute) {
