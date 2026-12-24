@@ -19,16 +19,10 @@ void RoyaleWatch::drawDial(int hour, int minute) {
   auto py = [&](float r, float a) { return dialY - (int)lroundf(r * cosf(a)); };
   const float minuteAngle = 2 * PI / 60;
 
-  // A slim dark ring with a mark every five minutes
-  display.fillCircle(dialX, dialY, 41, INK);
-  display.fillCircle(dialX, dialY, 35, PAPER);
-  for (int i = 0; i < 60; i += 5) {
-    float a = i * minuteAngle;
-    if (i % 15 == 0) {
-      display.fillCircle(px(38, a), py(38, a), 2, PAPER);
-    } else {
-      display.drawLine(px(36, a), py(36, a), px(40, a), py(40, a), PAPER);
-    }
+  // A dot for every hour, larger at 12, 3, 6 and 9
+  for (int i = 0; i < 12; i++) {
+    float a = i * 5 * minuteAngle;
+    display.fillCircle(px(38, a), py(38, a), i % 3 == 0 ? 2 : 1, INK);
   }
 
   // WiFi symbol at 6 o'clock, struck through unless the last time sync worked
