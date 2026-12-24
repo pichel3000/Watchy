@@ -19,17 +19,21 @@ void RoyaleWatch::drawDial(int hour, int minute) {
   auto py = [&](float r, float a) { return dialY - (int)lroundf(r * cosf(a)); };
   const float minuteAngle = 2 * PI / 60;
 
-  // A dark ring with a mark every five minutes
+  // A slim dark ring with a mark every five minutes
   display.fillCircle(dialX, dialY, 41, INK);
-  display.fillCircle(dialX, dialY, 31, PAPER);
+  display.fillCircle(dialX, dialY, 35, PAPER);
   for (int i = 0; i < 60; i += 5) {
     float a = i * minuteAngle;
     if (i % 15 == 0) {
-      display.fillCircle(px(36, a), py(36, a), 3, PAPER);
+      display.fillCircle(px(38, a), py(38, a), 2, PAPER);
     } else {
-      display.drawLine(px(34, a), py(34, a), px(38, a), py(38, a), PAPER);
+      display.drawLine(px(36, a), py(36, a), px(40, a), py(40, a), PAPER);
     }
   }
+
+  // WiFi symbol at 6 o'clock, struck through unless the last time sync worked
+  display.drawBitmap(dialX - 8, dialY + 18,
+                     lastSyncWorked() ? wifi_symbol : wifi_symbol_off, 17, 12, INK);
 
   auto hand = [&](float a, float length, float halfWidth, uint16_t color) {
     float side = a + PI / 2;
@@ -41,9 +45,9 @@ void RoyaleWatch::drawDial(int hour, int minute) {
   };
   // The minute hand gets a thin outline, so the hands stay apart when they meet
   const float minuteHand = minute * minuteAngle;
-  hand((hour % 12 * 60 + minute) * minuteAngle / 12, 17, 3.4, INK);
-  hand(minuteHand, 29, 2.2, PAPER);
-  hand(minuteHand, 28, 1.0, INK);
+  hand((hour % 12 * 60 + minute) * minuteAngle / 12, 18, 3.4, INK);
+  hand(minuteHand, 32, 2.2, PAPER);
+  hand(minuteHand, 31, 1.0, INK);
   display.fillCircle(dialX, dialY, 4, INK);
   display.fillCircle(dialX, dialY, 1, PAPER);
 }

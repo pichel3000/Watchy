@@ -46,6 +46,7 @@ private:
   void drawTime(int hour, int minute);
 
   // time_sync.h
+  bool lastSyncWorked();
   bool syncIsDue();
   void syncClock();
   bool joinWifi();

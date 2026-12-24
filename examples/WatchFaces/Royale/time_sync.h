@@ -16,6 +16,8 @@ RTC_DATA_ATTR uint8_t  failures     = 0; // failed tries in a row
 RTC_DATA_ATTR uint32_t lastSyncDay  = 0; // day number of last success, 0 = never
 RTC_DATA_ATTR uint32_t lastTryTime  = 0; // watch time of last try, in seconds
 
+bool RoyaleWatch::lastSyncWorked() { return lastSyncDay != 0 && failures == 0; }
+
 bool RoyaleWatch::syncIsDue() {
   uint32_t t     = makeTime(currentTime);
   uint32_t today = t / 86400UL;
