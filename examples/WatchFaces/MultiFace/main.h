@@ -59,10 +59,10 @@ private:
 #include "novel.h"
 #include "hobbit.h"
 // Our own
+#include "time_sync.h"
 #include "words.h"
 #include "roman.h"
 #include "royale.h"
-#include "time_sync.h"
 #include "status.h"
 
 void WatchyBrain::handleButtonPress() {

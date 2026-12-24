@@ -33,11 +33,16 @@ void WatchyBrain::drawWords(int variant) {
   };
 
   display.setFont(&Words_Bold);
-  number(currentTime.Hour == 0 ? 24 : currentTime.Hour);
+  if (currentTime.Hour == 0) {
+    line("mid"); // too wide for one line
+    line("night");
+  } else {
+    number(currentTime.Hour);
+  }
 
   display.setFont(&Words_Light);
   if (currentTime.Minute == 0) {
-    line("o'clock");
+    if (currentTime.Hour != 0) line("o'clock");
   } else {
     if (currentTime.Minute < 10) line("oh");
     number(currentTime.Minute);
