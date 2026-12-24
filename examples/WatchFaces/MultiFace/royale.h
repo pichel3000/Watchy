@@ -61,11 +61,11 @@ void WatchyBrain::drawRoyale(int variant) {
   // Middle panel: the world
   display.drawBitmap(103, 55, royale_map, 82, 44, ink);
 
-  // Small panels: day and date
+  // Small panels: weekday, and the date as day-month
   snprintf(text, sizeof(text), "%s", dayShortStr(currentTime.Wday));
   for (char *c = text; *c; c++) *c = toupper(*c);
   centered(text, 122, 125);
-  snprintf(text, sizeof(text), "%d-%d", currentTime.Month, currentTime.Day);
+  snprintf(text, sizeof(text), "%d-%d", currentTime.Day, currentTime.Month);
   centered(text, 167, 125);
 
   // Bottom panel: the time
