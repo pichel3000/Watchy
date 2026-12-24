@@ -25,9 +25,12 @@ void RoyaleWatch::drawDial(int hour, int minute) {
     display.fillCircle(px(38, a), py(38, a), i % 3 == 0 ? 2 : 1, INK);
   }
 
-  // WiFi symbol at 6 o'clock, struck through unless the last time sync worked
-  display.drawBitmap(dialX - 8, dialY + 18,
+  // WiFi at half past seven, struck through unless the last time sync worked
+  display.drawBitmap(dialX - 16 - 8, dialY + 16 - 6,
                      lastSyncWorked() ? wifi_symbol : wifi_symbol_off, 17, 12, INK);
+  // Alarm clock at half past four, struck through while the hour alarm is off
+  display.drawBitmap(dialX + 16 - 6, dialY + 16 - 6,
+                     hourAlarmOn ? alarm_symbol : alarm_symbol_off, 13, 13, INK);
 
   auto hand = [&](float a, float length, float halfWidth, uint16_t color) {
     float side = a + PI / 2;
@@ -53,8 +56,7 @@ void RoyaleWatch::drawMap() {
   display.drawBitmap(103, 55, map_segments[segment], 82, 44, INK);
 }
 
-// Battery, and ALRM: struck through while the hour alarm is off. World time
-// shows the city code instead.
+// Battery, and the code of the city whose time is on show
 void RoyaleWatch::drawStatusPanel() {
   float charge = (getBatteryVoltage() - 3.3) / 0.9; // 3.3 V empty, 4.2 V full
   charge = charge < 0 ? 0 : charge > 1 ? 1 : charge;
@@ -63,12 +65,8 @@ void RoyaleWatch::drawStatusPanel() {
   display.fillRect(110, 32, 22, 8, PAPER);
   display.fillRect(111, 33, (int)(20 * charge), 6, INK);
 
-  if (shownCity != HOME_CITY) {
-    drawLabel(worldCities[shownCity].code, 163, 43);
-    return;
-  }
-  drawLabel("ALRM", 163, 43);
-  if (!hourAlarmOn) display.fillRect(141, 35, 44, 2, INK);
+  drawLabel(shownCity == HOME_CITY ? MY_HOME_CODE : worldCities[shownCity].code,
+            163, 43);
 }
 
 // One digit out of seven segments. Unlit ones are shown as sparse dots, which

@@ -20,5 +20,8 @@
 //#define MY_TIMEZONE "PST8PDT,M3.2.0,M11.1.0"            // US/Canada Pacific
 //#define MY_TIMEZONE "AEST-10AEDT,M10.1.0,M4.1.0/3"      // Sydney/Melbourne
 
-// 3. Time server. The default is fine.
+// 3. The short name for home, shown at the top of the watch. Up to 4 characters.
+#define MY_HOME_CODE "HOME"
+
+// 4. Time server. The default is fine.
 #define MY_TIME_SERVER "pool.ntp.org"

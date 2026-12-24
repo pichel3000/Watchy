@@ -14,6 +14,11 @@
 #error "Open my_settings.h and remove the // in front of your time zone"
 #endif
 
+// Older copies of my_settings.h don't have this yet
+#ifndef MY_HOME_CODE
+#define MY_HOME_CODE "HOME"
+#endif
+
 #include "art.h"
 #include "world_cities.h"
 
