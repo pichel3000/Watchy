@@ -46,7 +46,15 @@ void RoyaleWatch::drawDial(int hour, int minute) {
   display.fillCircle(dialX, dialY, 1, PAPER);
 }
 
-// Battery, and ALRM: struck through while the hour alarm is off
+// Grey land, with the segment of the time on show in black
+void RoyaleWatch::drawMap() {
+  const int segment = mapSegment(standardOffset(shownRule(), currentTime.Year));
+  display.drawBitmap(103, 55, royale_map, 82, 44, INK);
+  display.drawBitmap(103, 55, map_segments[segment], 82, 44, INK);
+}
+
+// Battery, and ALRM: struck through while the hour alarm is off. World time
+// shows the city code instead.
 void RoyaleWatch::drawStatusPanel() {
   float charge = (getBatteryVoltage() - 3.3) / 0.9; // 3.3 V empty, 4.2 V full
   charge = charge < 0 ? 0 : charge > 1 ? 1 : charge;
@@ -55,6 +63,10 @@ void RoyaleWatch::drawStatusPanel() {
   display.fillRect(110, 32, 22, 8, PAPER);
   display.fillRect(111, 33, (int)(20 * charge), 6, INK);
 
+  if (shownCity != HOME_CITY) {
+    drawLabel(worldCities[shownCity].code, 163, 43);
+    return;
+  }
   drawLabel("ALRM", 163, 43);
   if (!hourAlarmOn) display.fillRect(141, 35, 44, 2, INK);
 }

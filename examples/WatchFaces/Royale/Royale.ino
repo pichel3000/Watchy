@@ -4,7 +4,10 @@
 //
 //   Top left      hour alarm on or off
 //   Bottom left   the usual Watchy menu
-//   Right side    not used yet: reserved for world time
+//   Top right     world time: next city to the east
+//   Bottom right  world time: next city to the west
+//
+// The dial always shows home time. Choose the cities in world_cities.h.
 //
 // The label font comes from Brainwork for Watchy by Frans van Bellen
 // (MIT, see LICENSE-Brainwork).
