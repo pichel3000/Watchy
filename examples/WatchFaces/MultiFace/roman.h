@@ -1,12 +1,12 @@
 // The time in Roman numerals, between three columns.
 static String toRoman(int n) {
-  static const int VALUES[] = {50, 40, 10, 9, 5, 4, 1};
-  static const char *const SIGNS[] = {"L", "XL", "X", "IX", "V", "IV", "I"};
+  static const int values[] = {50, 40, 10, 9, 5, 4, 1};
+  static const char *const signs[] = {"L", "XL", "X", "IX", "V", "IV", "I"};
   String s = "";
   for (int i = 0; i < 7; i++) {
-    while (n >= VALUES[i]) {
-      s += SIGNS[i];
-      n -= VALUES[i];
+    while (n >= values[i]) {
+      s += signs[i];
+      n -= values[i];
     }
   }
   return s;
@@ -15,7 +15,7 @@ static String toRoman(int n) {
 void WatchyBrain::drawRoman(int variant) {
   const uint16_t back = variant == 0 ? GxEPD_WHITE : GxEPD_BLACK;
   const uint16_t ink  = variant == 0 ? GxEPD_BLACK : GxEPD_WHITE;
-  static const unsigned char *const DIGITS[] = {
+  static const unsigned char *const digits[] = {
       brutussmall_0, brutussmall_1, brutussmall_2, brutussmall_3, brutussmall_4,
       brutussmall_5, brutussmall_6, brutussmall_7, brutussmall_8, brutussmall_9};
   const int hour = currentTime.Hour, minute = currentTime.Minute;
@@ -37,8 +37,8 @@ void WatchyBrain::drawRoman(int variant) {
   display.drawBitmap(178, 0, column_upright, 22, 76, back, ink);
   display.drawBitmap(62, 178, column_lying, 76, 22, back, ink);
 
-  display.drawBitmap(86, 168, DIGITS[hour / 10], 6, 12, back, ink);
-  display.drawBitmap(94, 168, DIGITS[hour % 10], 6, 12, back, ink);
-  display.drawBitmap(105, 168, DIGITS[minute / 10], 6, 12, back, ink);
-  display.drawBitmap(113, 168, DIGITS[minute % 10], 6, 12, back, ink);
+  display.drawBitmap(86, 168, digits[hour / 10], 6, 12, back, ink);
+  display.drawBitmap(94, 168, digits[hour % 10], 6, 12, back, ink);
+  display.drawBitmap(105, 168, digits[minute / 10], 6, 12, back, ink);
+  display.drawBitmap(113, 168, digits[minute % 10], 6, 12, back, ink);
 }

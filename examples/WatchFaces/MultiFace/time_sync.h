@@ -1,16 +1,16 @@
 // Sets the clock from the internet once a day. Same code as the AutoTime example.
 
-const uint8_t  SYNC_HOUR       = 3;     // after summer/winter time changes
-const uint32_t WIFI_TIMEOUT_MS = 15000; // give up after this, to save battery
+const uint8_t  TIME_SYNC_HOUR       = 3;     // after summer/winter time changes
+const uint32_t JOIN_TIMEOUT_MS = 15000; // give up after this, to save battery
 
 // The library keeps this for its own "Sync NTP" menu item. We update it so that
 // the menu item also uses the right offset, including summer time.
 extern long gmtOffset;
 
-enum SyncResult : uint8_t { SYNC_NEVER, SYNC_OK, SYNC_NO_WIFI, SYNC_NO_TIME };
+enum SyncResult : uint8_t { TIME_SYNC_NEVER, TIME_SYNC_OK, TIME_SYNC_NO_WIFI, TIME_SYNC_NO_TIME };
 
 // RTC_DATA_ATTR values survive the sleep between minutes, but not a reset.
-RTC_DATA_ATTR uint8_t  lastResult   = SYNC_NEVER;
+RTC_DATA_ATTR uint8_t  lastResult   = TIME_SYNC_NEVER;
 RTC_DATA_ATTR uint8_t  wifiReason   = 0; // why WiFi failed, 0 = unknown
 RTC_DATA_ATTR uint8_t  failures     = 0; // failed tries in a row
 RTC_DATA_ATTR uint32_t lastSyncDay  = 0; // day number of last success, 0 = never
@@ -29,7 +29,7 @@ bool WatchyBrain::syncIsDue() {
   uint32_t today = t / 86400UL;
 
   bool wanted = lastSyncDay == 0 ||
-                (today != lastSyncDay && currentTime.Hour >= SYNC_HOUR);
+                (today != lastSyncDay && currentTime.Hour >= TIME_SYNC_HOUR);
   if (!wanted) return false;
   if (failures == 0) return true;
 
@@ -40,15 +40,15 @@ bool WatchyBrain::syncIsDue() {
 }
 
 void WatchyBrain::syncClock() {
-  SyncResult result = SYNC_NO_WIFI;
+  SyncResult result = TIME_SYNC_NO_WIFI;
   if (joinWifi()) {
-    result = fetchTime() ? SYNC_OK : SYNC_NO_TIME;
+    result = fetchTime() ? TIME_SYNC_OK : TIME_SYNC_NO_TIME;
   }
   wifiReason = disconnectReason; // read before we switch WiFi off ourselves
   WiFi.mode(WIFI_OFF);
 
   lastResult = result;
-  if (result == SYNC_OK) {
+  if (result == TIME_SYNC_OK) {
     failures = 0;
   } else {
     if (failures < 255) failures++;
@@ -64,7 +64,7 @@ bool WatchyBrain::joinWifi() {
 
   uint32_t started = millis();
   while (WiFi.status() != WL_CONNECTED) {
-    if (millis() - started > WIFI_TIMEOUT_MS) return false;
+    if (millis() - started > JOIN_TIMEOUT_MS) return false;
     delay(50);
   }
   return true;
@@ -109,12 +109,12 @@ bool WatchyBrain::fetchTime() {
 // At most 17 characters fit on one line.
 const char *WatchyBrain::statusText(char *line, size_t size) {
   switch (lastResult) {
-  case SYNC_OK:
+  case TIME_SYNC_OK:
     snprintf(line, size, "Synced %02d/%02d", syncedDay, syncedMonth);
     return line;
-  case SYNC_NO_TIME:
+  case TIME_SYNC_NO_TIME:
     return "No time server";
-  case SYNC_NO_WIFI:
+  case TIME_SYNC_NO_WIFI:
     switch (wifiReason) {
     case 201:
       return "WiFi not found";

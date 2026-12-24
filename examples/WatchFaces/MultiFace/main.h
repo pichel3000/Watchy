@@ -17,9 +17,9 @@
 #include "brain_vis.h"
 #include "my_art.h"
 
-enum Face { BRUTUS, BAHN, MAZE, REDUB, NOVEL, HOBBIT, WORDS, ROMAN, ROYALE, STATUS, FACE_COUNT };
+enum Face { FACE_BRUTUS, FACE_BAHN, FACE_MAZE, FACE_REDUB, FACE_NOVEL, FACE_HOBBIT, FACE_WORDS, FACE_ROMAN, FACE_ROYALE, FACE_STATUS, FACE_COUNT };
 
-RTC_DATA_ATTR int face = ROMAN; // the one shown after an upload or reset
+RTC_DATA_ATTR int face = FACE_ROMAN; // the one shown after an upload or reset
 RTC_DATA_ATTR int variant_now[FACE_COUNT] = {0};
 const int VARIANTS[FACE_COUNT] = {2, 2, 2, 2, 3, 1, 2, 2, 2, 2};
 
@@ -103,15 +103,15 @@ void WatchyBrain::drawWatchFace() {
   int variant = variant_now[face];
   display.setTextWrap(false);
   switch (face) {
-  case BRUTUS: drawBrutus(variant, batt); break;
-  case BAHN:   drawBahn(variant, batt); break;
-  case MAZE:   drawMaze(variant, batt); break;
-  case REDUB:  drawRedub(variant, batt); break;
-  case NOVEL:  drawNovel(variant, batt); break;
-  case HOBBIT: drawHobbit(variant, batt); break;
-  case WORDS:  drawWords(variant); break;
-  case ROMAN:  drawRoman(variant); break;
-  case ROYALE: drawRoyale(variant); break;
+  case FACE_BRUTUS: drawBrutus(variant, batt); break;
+  case FACE_BAHN:   drawBahn(variant, batt); break;
+  case FACE_MAZE:   drawMaze(variant, batt); break;
+  case FACE_REDUB:  drawRedub(variant, batt); break;
+  case FACE_NOVEL:  drawNovel(variant, batt); break;
+  case FACE_HOBBIT: drawHobbit(variant, batt); break;
+  case FACE_WORDS:  drawWords(variant); break;
+  case FACE_ROMAN:  drawRoman(variant); break;
+  case FACE_ROYALE: drawRoyale(variant); break;
   default:     drawStatus(variant); break;
   }
 }

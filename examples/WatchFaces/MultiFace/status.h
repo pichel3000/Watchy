@@ -1,8 +1,8 @@
 // Plain clock with the date, battery and result of the last time sync.
 void WatchyBrain::drawStatus(int variant) {
-  static const char *const DAYS[] = {"Sun", "Mon", "Tue", "Wed",
+  static const char *const days[] = {"Sun", "Mon", "Tue", "Wed",
                                      "Thu", "Fri", "Sat"};
-  static const char *const MONTHS[] = {"Jan", "Feb", "Mar", "Apr",
+  static const char *const months[] = {"Jan", "Feb", "Mar", "Apr",
                                        "May", "Jun", "Jul", "Aug",
                                        "Sep", "Oct", "Nov", "Dec"};
   char line[32];
@@ -19,8 +19,8 @@ void WatchyBrain::drawStatus(int variant) {
   display.setFont(&FreeMonoBold9pt7b);
   if (currentTime.Month >= 1 && currentTime.Month <= 12) {
     snprintf(line, sizeof(line), "%s %d %s",
-             DAYS[(currentTime.Wday + 6) % 7], currentTime.Day,
-             MONTHS[currentTime.Month - 1]);
+             days[(currentTime.Wday + 6) % 7], currentTime.Day,
+             months[currentTime.Month - 1]);
     display.setCursor(5, 130);
     display.print(line);
   }
