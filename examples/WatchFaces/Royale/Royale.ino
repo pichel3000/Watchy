@@ -1,0 +1,27 @@
+// Watchy Royale - for Watchy v2.0
+// A digital watch with an analogue dial, and a clock that sets itself daily.
+// Before uploading, copy my_settings.example.h to my_settings.h and fill it in.
+//
+//   Top left      hour alarm on or off
+//   Bottom left   the usual Watchy menu
+//   Right side    not used yet: reserved for world time
+//
+// The label font comes from Brainwork for Watchy by Frans van Bellen
+// (MIT, see LICENSE-Brainwork).
+
+#include "royale.h"
+
+watchySettings makeSettings() {
+  watchySettings s;
+  s.weatherUpdateInterval = 30; // weather isn't used
+  s.ntpServer             = MY_TIME_SERVER;
+  s.gmtOffset             = 0;     // replaced after the first sync
+  s.vibrateOClock         = false; // decided every minute, see drawWatchFace()
+  return s;
+}
+
+RoyaleWatch watchy(makeSettings());
+
+void setup() { watchy.init(); }
+
+void loop() {}
